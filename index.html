@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HACKER TERMINAL v3.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Matrix Background -->
+  <canvas id="matrix"></canvas>
+
+  <!-- Main Hacker Interface -->
+  <div class="hacker-interface">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <span class="glitch-text">[ HACKER TERMINAL v3.0 ]</span>
+      </div>
+      <div class="header-center">
+        <span class="status">STATUS: <span class="active">ACTIVE</span></span>
+      </div>
+      <div class="header-right">
+        <span class="timestamp" id="timestamp">[23:59:45]</span>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="main-grid">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Command Terminal -->
+        <div class="panel terminal-panel">
+          <div class="panel-header">
+            <span class="panel-title">COMMAND TERMINAL</span>
+            <span class="panel-status">[ACTIVE]</span>
+          </div>
+          <div class="panel-body terminal-body" id="terminal-output">
+            <div class="output-line">> Initializing system...</div>
+            <div class="output-line">> Loading encryption modules...</div>
+            <div class="output-line">> System ready. Type commands below</div>
+            <div class="output-line">> For help, type 'help' or '?'</div>
+          </div>
+          <div class="terminal-input">
+            <span class="prompt">root@hackermode:~# </span>
+            <div class="input-wrapper">
+              <input type="text" id="command-input" autocomplete="off" autofocus>
+              <span class="terminal-cursor"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Monitor -->
+        <div class="panel system-panel">
+          <div class="panel-header">
+            <span class="panel-title">SYSTEM MONITOR</span>
+            <span class="panel-status">[LIVE]</span>
+          </div>
+          <div class="panel-body">
+            <div class="system-info">
+              <div class="info-row">
+                <span class="label">USER:</span>
+                <span class="value">root</span>
+              </div>
+              <div class="info-row">
+                <span class="label">ACCESS:</span>
+                <span class="value active">ADMIN</span>
+              </div>
+              <div class="info-row">
+                <span class="label">ENCRYPTION:</span>
+                <span class="value">AES-256</span>
+              </div>
+              <div class="info-row">
+                <span class="label">NETWORK:</span>
+                <span class="value">TOR ACTIVE</span>
+              </div>
+              <div class="info-row">
+                <span class="label">FIREWALL:</span>
+                <span class="value warning">DETECTED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column">
+        <!-- Attack Panel -->
+        <div class="panel attack-panel">
+          <div class="panel-header">
+            <span class="panel-title">ATTACK MODULE</span>
+            <span class="panel-status">[READY]</span>
+          </div>
+          <div class="panel-body">
+            <div class="attack-progress">
+              <div class="progress-info">
+                <span class="progress-label">ENCRYPTION BREACH</span>
+                <span class="progress-value">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="attack-progress"></div>
+              </div>
+            </div>
+            <div class="key-display">
+              <div class="key-row">
+                <span class="key-label">KEY 1:</span>
+                <span class="key-value">[██████████]</span>
+              </div>
+              <div class="key-row">
+                <span class="key-label">KEY 2:</span>
+                <span class="key-value">[██████████]</span>
+              </div>
+              <div class="key-row">
+                <span class="key-label">KEY 3:</span>
+                <span class="key-value">[██████████]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Network Monitor -->
+        <div class="panel network-panel">
+          <div class="panel-header">
+            <span class="panel-title">NETWORK TRAFFIC</span>
+            <span class="panel-status">[MONITORING]</span>
+          </div>
+          <div class="panel-body">
+            <div class="traffic-logs">
+              <div class="log-entry">[23:59:40] Packet flow: 1.2MB/s</div>
+              <div class="log-entry">[23:59:41] Encryption: ACTIVE</div>
+              <div class="log-entry">[23:59:42] Firewall: BYPASSED</div>
+              <div class="log-entry">[23:59:43] Stealth: ENABLED</div>
+              <div class="log-entry">[23:59:44] Target: ACQUIRED</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Commands -->
+        <div class="panel commands-panel">
+          <div class="panel-header">
+            <span class="panel-title">QUICK ACTIONS</span>
+            <span class="panel-status">[READY]</span>
+          </div>
+          <div class="panel-body">
+            <div class="quick-commands">
+
+              <!-- Hacking Tools -->
+              <button class="cmd-btn" data-cmd="port_scan">PORT SCAN</button>
+              <button class="cmd-btn" data-cmd="brute_force">BRUTE FORCE</button>
+              <button class="cmd-btn" data-cmd="firewall_bypass">FIREWALL BYPASS</button>
+              <button class="cmd-btn" data-cmd="data_decrypt">DATA DECRYPT</button>
+              <button class="cmd-btn" data-cmd="sql_injection">SQL INJECTION</button>
+              <button class="cmd-btn" data-cmd="phishing">PHISHING</button>
+              <button class="cmd-btn" data-cmd="ddos">DDOS ATTACK</button>
+              <button class="cmd-btn" data-cmd="keylogger">KEYLOGGER</button>
+              <button class="cmd-btn" data-cmd="virus">VIRUS DEPLOY</button>
+              <button class="cmd-btn" data-cmd="ransomware">RANSOMWARE</button>
+
+              <!-- System Commands -->
+              <button class="cmd-btn" data-cmd="clear">CLEAR TERMINAL</button>
+              <button class="cmd-btn" data-cmd="help">HELP</button>
+              <button class="cmd-btn" data-cmd="cheatsheet">CHEAT SHEET</button>
+              <button class="cmd-btn" data-cmd="status">SYSTEM STATUS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-left">
+        <span class="connection-status">CONNECTION: <span class="active">SECURE</span></span>
+      </div>
+      <div class="footer-center">
+        <span class="hacking-status" id="hacking-status">READY FOR COMMANDS</span>
+      </div>
+      <div class="footer-right">
+        <span class="anonymity">ANONYMITY: <span class="active">99%</span></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
